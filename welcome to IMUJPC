@@ -1,0 +1,20 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+       int a ;
+       cin >> a ;
+       
+
+       if ( a<5){
+        cout << 0 << endl;
+       }
+       else  if (a>=5 && a<=12){
+        cout << 100 << endl ;
+       }
+      else  if (a>=13 && a<=59){
+        cout << 200 << endl ;
+      }
+      else {
+        cout << 120 << endl ;
+      }
+}
