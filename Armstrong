@@ -1,0 +1,40 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long int N ;
+    cin >> N ;
+
+    long long temp = N;
+    int d = 0;
+
+    while (temp > 0) {
+        d++;
+        temp = temp / 10;
+    }
+
+    temp = N;
+    long long sum = 0;
+
+    while (temp > 0) {
+        int digit = temp % 10;
+
+        long long power = 1;
+
+        for (int i = 1; i <= d; i++) {
+            power = power * digit;
+        }
+
+        sum = sum + power;
+        temp = temp / 10;
+    }
+
+    if (sum == N) {
+        cout << "Yes" << endl;
+    }
+    else {
+        cout << "No" << endl;
+    }
+
+    return 0;
+}
