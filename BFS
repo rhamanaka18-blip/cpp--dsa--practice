@@ -1,0 +1,37 @@
+#include <bits/stdc++.h>
+using namespace std ;
+void bfs ( int source , vector<vector<int>> & graph , vector <bool> & visited )
+{
+    queue <int> q ;
+    q.push (source);
+    visited [source] = true ;
+
+    while (!q . empty()){
+        int u = q.front();
+        q.pop();
+        cout << u << " " ;
+        for (int i : graph[u]){
+            if (!visited[i]){
+                visited[i] = true ;
+                q.push(i) ;
+            }
+        }
+    }
+}
+    int main(){
+        int nodes = 6 ;
+        vector <vector <int>> graph (nodes);
+        vector <bool> visited (nodes , false);
+
+        //adjacency list
+
+        graph [0] = {1,2};
+        graph [1] = {0,3,4};
+        graph [2] = {0,4};
+        graph [3] = {1};
+        graph [4] = {1,2,5};
+        graph [5] = {4};
+
+        bfs( 0, graph ,visited);
+
+}
