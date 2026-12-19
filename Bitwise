@@ -1,0 +1,45 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int n;
+    cin >> n;
+
+    vector<int> p(n);
+    int xr = 0;
+
+    for(int i = 0; i < n; i++)
+    {
+        xr ^= i;
+    }
+
+    for(int i = 1; i < n; i++)
+    {
+        cout << "? 1 " << i + 1 << endl;
+
+        cin >> p[i];
+
+        if(p[i] == -1)
+            return 0;
+
+        xr ^= p[i];
+    }
+
+    p[0] = xr;
+
+    for(int i = 1; i < n; i++)
+    {
+        p[i] ^= p[0];
+    }
+
+    cout << "!";
+    for(int i = 0; i < n; i++)
+    {
+        cout << " " << p[i];
+    }
+
+    cout << endl;
+
+    return 0;
+}
